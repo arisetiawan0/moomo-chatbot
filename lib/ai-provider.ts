@@ -92,6 +92,11 @@ function parseSSELine(line: string): string | null {
   return null;
 }
 
+function isSSEDone(line: string): boolean {
+  const trimmed = line.trim();
+  return trimmed.startsWith("data:") && trimmed.slice(5).trim() === "[DONE]";
+}
+
 class MiMoProvider implements AIProvider {
   readonly name = "mimo";
 
@@ -192,6 +197,11 @@ class MiMoProvider implements AIProvider {
           buffer = lines.pop() ?? "";
 
           for (const line of lines) {
+            if (isSSEDone(line)) {
+              controller.close();
+              void upstream.cancel();
+              return;
+            }
             const chunk = parseSSELine(line);
             if (chunk) controller.enqueue(chunk);
           }
