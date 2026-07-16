@@ -32,6 +32,7 @@ class MockProvider implements AIProvider {
 }
 
 const TIMEOUT_MS = 10000;
+const STREAM_IDLE_TIMEOUT_MS = 5000;
 
 async function fetchWithTimeout(
   url: string,
@@ -95,6 +96,22 @@ function parseSSELine(line: string): string | null {
 function isSSEDone(line: string): boolean {
   const trimmed = line.trim();
   return trimmed.startsWith("data:") && trimmed.slice(5).trim() === "[DONE]";
+}
+
+async function readWithIdleTimeout(
+  reader: ReadableStreamDefaultReader<Uint8Array>
+): Promise<ReadableStreamReadResult<Uint8Array> | null> {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      reader.read(),
+      new Promise<null>((resolve) => {
+        timeout = setTimeout(() => resolve(null), STREAM_IDLE_TIMEOUT_MS);
+      }),
+    ]);
+  } finally {
+    if (timeout) clearTimeout(timeout);
+  }
 }
 
 class MiMoProvider implements AIProvider {
@@ -177,7 +194,14 @@ class MiMoProvider implements AIProvider {
     return new ReadableStream<string>({
       async pull(controller) {
         try {
-          const { done, value } = await upstream.read();
+          const result = await readWithIdleTimeout(upstream);
+          if (!result) {
+            controller.close();
+            void upstream.cancel();
+            return;
+          }
+
+          const { done, value } = result;
           if (done) {
             // Flush any remaining buffer
             if (buffer.trim()) {
