@@ -1,0 +1,101 @@
+.welcome {
+  text-align: center;
+  padding: 32px 16px 20px;
+  animation: slideInUp 700ms var(--ease-out) 150ms both;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #faf0e6 60%, #cca374 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 24px rgba(140, 16, 68, 0.06),
+    0 2px 8px rgba(204, 163, 116, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 2;
+}
+
+.avatarRing {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: var(--gradient-primary-soft);
+  opacity: 0.22;
+  filter: blur(8px);
+  z-index: 1;
+  animation: glowPulse 3s var(--ease-in-out) infinite;
+}
+
+.sparkIcon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+  filter: drop-shadow(0 2px 4px rgba(211, 59, 118, 0.18));
+  animation: pulseSparkle 4s ease-in-out infinite;
+}
+
+.sparkIconSmall {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 12px;
+  height: 12px;
+  color: var(--color-accent);
+  filter: drop-shadow(0 1px 2px rgba(204, 163, 116, 0.18));
+  animation: pulseSparkle 4s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@keyframes pulseSparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.titleAccent {
+  background: var(--gradient-primary-soft);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 auto 24px;
+}

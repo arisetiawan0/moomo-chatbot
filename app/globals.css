@@ -1,0 +1,270 @@
+:root {
+  /* Fonts */
+  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-dm), system-ui, -apple-system, sans-serif;
+
+  /* Brand colors — refined premium rose & cherry-velvet palette */
+  --color-primary: #d33b76;
+  --color-primary-dark: #b0215b;
+  --color-primary-darker: #8c1044;
+  --color-primary-light: #fef1f6;
+  --color-primary-xlight: #fcf8fa;
+  --color-primary-border: #f5d3e3;
+  --color-primary-soft: #fbcfe8;
+
+  /* Accent — champagne rose-gold */
+  --color-accent: #cca374;
+  --color-accent-light: #f7f1eb;
+
+  /* Bubble */
+  --color-user-bubble: #ffffff;
+  --color-user-border: #f2e4ed;
+
+  /* WhatsApp */
+  --color-wa-green: #25d366;
+  --color-wa-green-dark: #128c4e;
+
+  /* Text — deep charcoal velvet & dark berry */
+  --color-text-primary: #221a1e;
+  --color-text-on-bubble: #5c113b;
+  --color-text-secondary: #73656f;
+  --color-text-muted: #b5a4af;
+  --color-text-on-pink: #b0215b;
+  --color-text-on-primary: #ffffff;
+
+  /* Utility */
+  --color-border: #f0e2eb;
+  --color-border-strong: #dfcbd7;
+  --color-background: #ffffff;
+  --color-surface: #faf6f8;
+  --color-surface-warm: #fbf5f1;
+  --color-stok-empty: #ef4444;
+  --color-online: #4ade80;
+
+  /* Glass effect */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-blur: blur(20px) saturate(180%);
+
+  /* Premium shadows */
+  --shadow-soft: 0 2px 4px rgba(176, 33, 91, 0.02),
+    0 4px 12px rgba(176, 33, 91, 0.02);
+  --shadow-card: 0 4px 6px rgba(176, 33, 91, 0.02),
+    0 12px 36px rgba(176, 33, 91, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow-float: 0 10px 25px rgba(176, 33, 91, 0.05),
+    0 24px 60px rgba(176, 33, 91, 0.09);
+  --shadow-glow: 0 0 0 4px rgba(211, 59, 118, 0.12);
+  --shadow-wa: 0 4px 14px rgba(37, 211, 102, 0.32);
+  --shadow-frame: 0 30px 70px -15px rgba(140, 16, 68, 0.11),
+    0 12px 30px -5px rgba(204, 163, 116, 0.09),
+    0 0 0 1px rgba(140, 16, 68, 0.02);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #d33b76 0%, #a31c55 100%);
+  --gradient-primary-soft: linear-gradient(
+    135deg,
+    #d33b76 0%,
+    #cca374 100%
+  );
+  --gradient-surface: linear-gradient(
+    135deg,
+    #faf6f5 0%,
+    #f6ebe3 50%,
+    #f9f1ec 100%
+  );
+  --gradient-bubble-ai: linear-gradient(
+    135deg,
+    #fef7fa 0%,
+    #fbeff4 100%
+  );
+  --gradient-bubble-user: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #fefbfc 100%
+  );
+
+  /* Border radius */
+  --radius-bubble-ai: 4px 18px 18px 18px;
+  --radius-bubble-user: 18px 4px 18px 18px;
+  --radius-card: 20px;
+  --radius-card-sm: 14px;
+  --radius-chip: 999px;
+  --radius-btn: 14px;
+  --radius-input: 26px;
+  --radius-send: 50%;
+  --radius-phone: 40px;
+  --radius-avatar: 50%;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background: var(--gradient-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+img,
+svg,
+button,
+input,
+textarea {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUpCard {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(236, 72, 153, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

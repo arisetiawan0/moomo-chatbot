@@ -1,0 +1,97 @@
+.bar {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--glass-border);
+  padding: 12px 14px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+.inputWrap {
+  flex: 1;
+  position: relative;
+  background: var(--color-background);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-input);
+  transition: border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+  display: flex;
+  align-items: center;
+}
+
+.inputWrap:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+  min-height: 40px;
+  max-height: 120px;
+  resize: none;
+  line-height: 1.4;
+}
+
+.input::placeholder {
+  color: #b5a8be;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+}
+
+.send {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-send);
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 150ms var(--ease-spring),
+    box-shadow 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  color: var(--color-text-on-primary);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+}
+
+.send::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.send:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.36);
+}
+
+.send:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}

@@ -1,0 +1,70 @@
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  align-items: flex-end;
+  animation: slideInLeft 350ms var(--ease-out) both;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%);
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+  box-shadow: 0 1px 3px rgba(196, 40, 122, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(252, 231, 243, 0.8);
+}
+
+.bubble {
+  background: var(--gradient-bubble-ai);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-bubble-ai);
+  padding: 13px 16px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  border-radius: 1px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  animation: typingBounce 1.4s var(--ease-in-out) infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}

@@ -1,0 +1,60 @@
+.area {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--color-surface);
+  padding: 20px 14px 12px;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  position: relative;
+}
+
+.area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.area::-webkit-scrollbar-thumb {
+  background: var(--color-primary-border);
+  border-radius: 4px;
+}
+
+.area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.greetingText {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-on-bubble);
+}
+
+.messageGroup {
+  margin-bottom: 8px;
+}
+
+.messageGroup:last-child {
+  margin-bottom: 0;
+}
+
+.cursor {
+  display: inline;
+  color: var(--color-primary);
+  animation: blink 800ms step-end infinite;
+  font-weight: 400;
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
