@@ -113,6 +113,7 @@ class MiMoProvider implements AIProvider {
         model: this.model,
         max_completion_tokens: input.maxTokens ?? 500,
         temperature: input.temperature ?? 0.7,
+        thinking: { type: "disabled" },
         messages: [
           { role: "system", content: input.systemPrompt },
           { role: "user", content: input.userPrompt },
@@ -145,6 +146,7 @@ class MiMoProvider implements AIProvider {
         model: this.model,
         max_completion_tokens: input.maxTokens ?? 500,
         temperature: input.temperature ?? 0.7,
+        thinking: { type: "disabled" },
         stream: true,
         messages: [
           { role: "system", content: input.systemPrompt },
